@@ -13,8 +13,14 @@ export interface ModelDailyDetail {
   quota_used_percent: number
   token_quota_used_percent?: number
   cooldown_remaining: number
+  cooldown_until?: string | null
   drip_mode: boolean
   is_available: boolean
+  last_limit_unit?: string
+  last_limit_dimension?: string
+  last_limit_value?: number | null
+  last_limit_metric?: string
+  last_limit_reason?: string
 }
 
 export interface AccountRotationStats {
@@ -37,6 +43,7 @@ export interface AccountRotationStats {
   session_expired?: boolean
   auth_errors?: number
   cooldown_remaining?: number
+  last_limit_dimension?: string
   model_cooldowns?: Record<string, number>
   today_models?: Record<string, ModelDailyDetail>
   model_requests?: Record<string, number>
